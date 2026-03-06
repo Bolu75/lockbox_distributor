@@ -1,0 +1,22 @@
+[workspace]
+members = [
+    "programs/*"
+]
+resolver = "2"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[patch.crates-io]
+# 1. Fix the Edition 2024 error
+constant_time_eq = { git = "https://github.com/cesarb/constant_time_eq", tag = "0.3.0" }
+
+# 2. Downgrade blake3 so it stops asking for the broken constant_time_eq 0.4.2
+blake3 = { git = "https://github.com/BLAKE3-team/BLAKE3", tag = "1.8.2" }
+
+# 3. Standard Solana Alignment
+solana-program = { git = "https://github.com/solana-labs/solana", tag = "v1.18.17" }
+solana-sdk = { git = "https://github.com/solana-labs/solana", tag = "v1.18.17" }
+solana-zk-token-sdk = { git = "https://github.com/solana-labs/solana", tag = "v1.18.17" }

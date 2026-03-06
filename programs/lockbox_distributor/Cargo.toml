@@ -1,0 +1,29 @@
+[package]
+name = "lockbox_distributor"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "lockbox_distributor"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.30.1"
+# Forces the inclusion of Token2022 while stripping the heavy ZK extensions
+anchor-spl = { version = "0.30.1", default-features = false, features = ["token", "token_2022", "associated_token"] }
+solana-program = "=1.18.17" 
+spl-token = { version = "=4.0.0", default-features = false }
+# This specific line stops the "Stack offset exceeded" error
+spl-token-2022 = { version = "=3.0.4", default-features = false, features = ["no-entrypoint"] }
+
+[package.lints.rust]
+unexpected_cfgs = { level = "allow" }
